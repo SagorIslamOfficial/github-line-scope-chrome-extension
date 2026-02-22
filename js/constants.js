@@ -1,0 +1,296 @@
+// ─── Language Colors ────────────────────────────────────────────
+export const LANG_COLORS = {
+  JavaScript: "#f1e05a",
+  TypeScript: "#3178c6",
+  Python: "#3572A5",
+  Java: "#b07219",
+  "C++": "#f34b7d",
+  C: "#555555",
+  "C#": "#178600",
+  Go: "#00ADD8",
+  Rust: "#dea584",
+  Ruby: "#701516",
+  PHP: "#4F5D95",
+  Swift: "#F05138",
+  Kotlin: "#A97BFF",
+  Dart: "#00B4AB",
+  HTML: "#e34c26",
+  CSS: "#563d7c",
+  SCSS: "#c6538c",
+  Vue: "#41b883",
+  Shell: "#89e051",
+  Markdown: "#083fa1",
+  JSON: "#292929",
+  YAML: "#cb171e",
+  Other: "#8b949e",
+};
+
+// ─── Extension → Language Map ──────────────────────────────────
+export const EXT_TO_LANG = {
+  js: "JavaScript",
+  jsx: "JavaScript",
+  mjs: "JavaScript",
+  cjs: "JavaScript",
+  ts: "TypeScript",
+  tsx: "TypeScript",
+  py: "Python",
+  pyw: "Python",
+  java: "Java",
+  cpp: "C++",
+  cc: "C++",
+  cxx: "C++",
+  hpp: "C++",
+  c: "C",
+  h: "C",
+  cs: "C#",
+  go: "Go",
+  rs: "Rust",
+  rb: "Ruby",
+  php: "PHP",
+  swift: "Swift",
+  kt: "Kotlin",
+  kts: "Kotlin",
+  dart: "Dart",
+  html: "HTML",
+  htm: "HTML",
+  css: "CSS",
+  scss: "SCSS",
+  sass: "SCSS",
+  vue: "Vue",
+  sh: "Shell",
+  bash: "Shell",
+  zsh: "Shell",
+  md: "Markdown",
+  mdx: "Markdown",
+  json: "JSON",
+  yml: "YAML",
+  yaml: "YAML",
+};
+
+// ─── Comment Patterns ──────────────────────────────────────────
+export const COMMENT_PATTERNS = {
+  JavaScript: { single: /^\s*\/\//, multi_start: /\/\*/, multi_end: /\*\// },
+  TypeScript: { single: /^\s*\/\//, multi_start: /\/\*/, multi_end: /\*\// },
+  "C++": { single: /^\s*\/\//, multi_start: /\/\*/, multi_end: /\*\// },
+  C: { single: /^\s*\/\//, multi_start: /\/\*/, multi_end: /\*\// },
+  "C#": { single: /^\s*\/\//, multi_start: /\/\*/, multi_end: /\*\// },
+  Java: { single: /^\s*\/\//, multi_start: /\/\*/, multi_end: /\*\// },
+  Go: { single: /^\s*\/\//, multi_start: /\/\*/, multi_end: /\*\// },
+  Rust: { single: /^\s*\/\//, multi_start: /\/\*/, multi_end: /\*\// },
+  Swift: { single: /^\s*\/\//, multi_start: /\/\*/, multi_end: /\*\// },
+  Kotlin: { single: /^\s*\/\//, multi_start: /\/\*/, multi_end: /\*\// },
+  PHP: { single: /^\s*(\/\/|#)/, multi_start: /\/\*/, multi_end: /\*\// },
+  Python: { single: /^\s*#/, multi_start: /"""/, multi_end: /"""/ },
+  Ruby: { single: /^\s*#/, multi_start: /^=begin/, multi_end: /^=end/ },
+  Shell: { single: /^\s*#/ },
+  HTML: { multi_start: /<!--/, multi_end: /-->/ },
+  CSS: { multi_start: /\/\*/, multi_end: /\*\// },
+  SCSS: { single: /^\s*\/\//, multi_start: /\/\*/, multi_end: /\*\// },
+  Vue: { single: /^\s*\/\//, multi_start: /\/\*/, multi_end: /\*\// },
+  YAML: { single: /^\s*#/ },
+  Markdown: {},
+  JSON: {},
+};
+
+// ─── Storage Keys ──────────────────────────────────────────────
+export const ANALYSIS_FILTERS_KEY = "analysisFilters";
+export const ANALYSIS_REPO_FILTER_PROFILES_KEY = "analysisRepoFilterProfiles";
+export const SETTINGS_FILTER_PREFERENCES_KEY = "settingsFilterPreferences";
+export const ANALYSIS_HISTORY_KEY = "analysisGrowthHistory";
+export const COMPARE_TARGET_REPO_KEY = "compareTargetRepo";
+export const BRANCH_COMPARE_SELECTIONS_KEY = "branchCompareSelections";
+
+// ─── Default Values ────────────────────────────────────────────
+export const DEFAULT_ANALYSIS_FILTERS = {
+  applyExcludes: false,
+  excludeExtensions: [],
+  excludePaths: [],
+};
+
+export const DEFAULT_SETTINGS_FILTER_PREFERENCES = {
+  excludeNodeModules: true,
+  excludeGeneratedFiles: true,
+  countHiddenFiles: false,
+  customExclusions: "",
+  theme: "dark",
+  savedAt: null,
+};
+
+// ─── Settings Exclude Patterns ─────────────────────────────────
+export const SETTINGS_NODE_MODULES_PATTERNS = [
+  "**/node_modules/**",
+  "node_modules/**",
+];
+export const SETTINGS_VENDOR_PATTERNS = [
+  "**/vendor/**",
+  "vendor/**",
+  "**/third_party/**",
+  "third_party/**",
+];
+export const SETTINGS_BUILD_PATTERNS = [
+  "**/dist/**",
+  "dist/**",
+  "**/build/**",
+  "build/**",
+  "**/out/**",
+  "out/**",
+  "**/.next/**",
+  ".next/**",
+  "**/.nuxt/**",
+  ".nuxt/**",
+  "**/coverage/**",
+  "coverage/**",
+];
+export const SETTINGS_TEST_PATTERNS = [
+  "**/test/**",
+  "test/**",
+  "**/tests/**",
+  "tests/**",
+  "**/__tests__/**",
+  "__tests__/**",
+  "**/spec/**",
+  "spec/**",
+  "**/__mocks__/**",
+  "__mocks__/**",
+];
+export const SETTINGS_MINIFIED_PATTERNS = [
+  "**/*.min.js",
+  "**/*.min.css",
+  "*.min.js",
+  "*.min.css",
+];
+export const SETTINGS_HIDDEN_PATTERNS = [".*", "**/.*", "**/.*/**"];
+
+// ─── Numeric Constants ─────────────────────────────────────────
+export const HISTORY_MAX_ENTRIES = 250;
+export const HISTORY_PAGE_SIZE = 8;
+export const EXPLORER_CHILD_FILE_LIMIT = 24;
+export const DRIVE_SYNC_POLL_MIN_MS = 5000;
+
+// ─── Preset Rule Packs ────────────────────────────────────────
+export const PRESET_RULE_PACKS = {
+  frontend: {
+    label: "Frontend",
+    excludeExtensions: [
+      "png",
+      "jpg",
+      "jpeg",
+      "gif",
+      "webp",
+      "svg",
+      "ico",
+      "woff",
+      "woff2",
+      "ttf",
+      "eot",
+      "map",
+      "lock",
+      "mp4",
+      "mp3",
+    ],
+    excludePaths: [
+      "node_modules/**",
+      "dist/**",
+      "build/**",
+      "coverage/**",
+      ".next/**",
+      "out/**",
+      "storybook-static/**",
+    ],
+  },
+  backend: {
+    label: "Backend",
+    excludeExtensions: [
+      "log",
+      "lock",
+      "png",
+      "jpg",
+      "jpeg",
+      "gif",
+      "webp",
+      "svg",
+      "ico",
+      "zip",
+      "gz",
+      "tar",
+      "tgz",
+      "jar",
+      "war",
+      "class",
+      "so",
+      "dll",
+      "exe",
+      "bin",
+      "db",
+      "sqlite",
+      "sqlite3",
+      "pdf",
+    ],
+    excludePaths: [
+      "node_modules/**",
+      "vendor/**",
+      "target/**",
+      "build/**",
+      "dist/**",
+      "coverage/**",
+      "__pycache__/**",
+      ".venv/**",
+      "venv/**",
+      "tmp/**",
+      "logs/**",
+      "storage/logs/**",
+    ],
+  },
+  code_only: {
+    label: "Code-only",
+    excludeExtensions: [
+      "png",
+      "jpg",
+      "jpeg",
+      "gif",
+      "webp",
+      "svg",
+      "ico",
+      "pdf",
+      "zip",
+      "gz",
+      "tar",
+      "tgz",
+      "7z",
+      "mp3",
+      "wav",
+      "mp4",
+      "mov",
+      "avi",
+      "woff",
+      "woff2",
+      "ttf",
+      "eot",
+      "lock",
+      "map",
+      "class",
+      "jar",
+      "war",
+      "exe",
+      "dll",
+      "so",
+      "bin",
+    ],
+    excludePaths: [
+      ".git/**",
+      ".github/**",
+      "node_modules/**",
+      "vendor/**",
+      "dist/**",
+      "build/**",
+      "target/**",
+      "coverage/**",
+      ".next/**",
+      "out/**",
+      "public/**",
+      "static/**",
+      "assets/**",
+      "docs/**",
+    ],
+  },
+};

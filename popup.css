@@ -1,0 +1,199 @@
+/*
+ * Legacy compatibility shim.
+ * All styles have moved into css/ — this file provides overrides and
+ * classes that are referenced in popup.js but not yet covered by the
+ * modular CSS.
+ */
+
+/* ─── Global helpers already in base.css ─── */
+
+/* Input group (settings advanced) */
+.input-group {
+  display: flex;
+  gap: 6px;
+}
+
+.input-group.stack-mobile {
+  flex-direction: column;
+}
+
+.input-group input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  padding: 8px 10px;
+  font-size: 12px;
+  font-family: inherit;
+  outline: 0;
+  transition: border-color 0.15s ease;
+}
+
+.input-group input:focus {
+  border-color: hsl(var(--ring));
+}
+
+.input-group input::placeholder {
+  color: hsl(var(--muted-foreground));
+}
+
+/* Quick actions */
+.quick-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Settings labels */
+.settings-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  margin-bottom: 4px;
+}
+
+.settings-input {
+  width: 100%;
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  padding: 8px 10px;
+  font-size: 12px;
+  font-family: inherit;
+  outline: 0;
+}
+
+.settings-input::placeholder {
+  color: hsl(var(--muted-foreground));
+}
+
+/* Token / filter status */
+.token-status {
+  font-size: 11px;
+  color: hsl(var(--muted-foreground));
+  margin-top: 4px;
+}
+
+.export-status {
+  font-size: 11px;
+  color: hsl(var(--muted-foreground));
+  margin-top: 4px;
+}
+
+/* Settings subsection */
+.settings-subsection {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Scan panel extra */
+.progress-wrap {
+  padding: 16px 12px 8px;
+}
+
+.progress-info {
+  text-align: center;
+}
+
+.scan-percent {
+  font-size: 28px;
+  font-weight: 700;
+  color: hsl(var(--foreground));
+  line-height: 1;
+}
+
+.scan-status {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: hsl(var(--primary));
+  margin-top: 4px;
+}
+
+.processing-line {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 12px 12px;
+  font-size: 11px;
+  color: hsl(var(--muted-foreground));
+}
+
+.processing-label {
+  font-weight: 600;
+}
+
+.processing-file {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+
+/* analysis time in footer */
+.analysis-time {
+  font-size: 11px;
+  color: hsl(var(--muted-foreground));
+}
+
+/* repo meta (hidden) */
+.repo-info {
+  display: none;
+}
+
+.file-metrics,
+.section-hint {
+  display: none;
+}
+
+/* button loader */
+.btn-loader {
+  font-size: 14px;
+}
+
+.btn-with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-with-icon .icon-svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* history-header-btn (used in header rows) */
+.history-header-btn {
+  border: 0;
+  background: transparent;
+  color: hsl(var(--primary));
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+}
+
+.history-header-btn .icon-svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* compat-hidden helper */
+.compat-hidden {
+  display: none !important;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.forced-hidden {
+  display: none !important;
+}

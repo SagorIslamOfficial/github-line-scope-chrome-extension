@@ -1,0 +1,456 @@
+/*
+ * Settings Panel  –  Full-screen overlay
+ */
+
+.settings-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  border: 0;
+  border-radius: 0;
+  max-height: none;
+  overflow: hidden;
+  background: hsl(var(--background));
+  box-shadow: none;
+}
+
+.settings-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+/* ─── Topbar ───────────────────────────────────────────────── */
+.settings-topbar {
+  height: 56px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.settings-topbar h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1;
+  font-weight: 700;
+  color: hsl(var(--foreground));
+}
+
+.settings-nav-btn {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: hsl(var(--foreground));
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.settings-nav-btn .icon-svg {
+  width: 20px;
+  height: 20px;
+}
+
+.settings-nav-btn.info {
+  width: 31px;
+  height: 31px;
+  color: hsl(var(--primary-foreground));
+  background: hsl(var(--primary));
+}
+
+.settings-nav-btn.info .icon-svg {
+  width: 15px;
+  height: 15px;
+}
+
+.settings-nav-btn:hover {
+  opacity: 0.8;
+}
+
+/* ─── Body ─────────────────────────────────────────────────── */
+.settings-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.settings-kicker {
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: hsl(var(--primary));
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.settings-description {
+  margin: 0;
+  color: hsl(var(--muted-foreground));
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+/* ─── Scope Card ───────────────────────────────────────────── */
+.scope-card {
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  background: hsl(var(--secondary));
+  display: flow-root; /* establishes BFC so float/margin children are contained */
+  padding: 0;
+  margin: 0;
+}
+
+.scope-row {
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  border-bottom: 1px solid hsl(var(--border));
+  background: hsl(var(--secondary));
+}
+
+.scope-row:last-child {
+  border-bottom: 0;
+}
+
+.scope-copy {
+  min-width: 0;
+}
+
+.scope-copy h4 {
+  margin: 0;
+  color: hsl(var(--foreground));
+  font-size: 11px;
+  font-weight: 700;
+  /* Guarantee visibility: foreground is near-white in dark, near-black in light */
+  opacity: 1;
+}
+
+.scope-copy p {
+  margin: 6px 0 0;
+  color: hsl(var(--muted-foreground));
+  font-size: 10px;
+  line-height: 1.42;
+  opacity: 1;
+}
+
+.scope-copy code {
+  color: hsl(var(--muted-foreground));
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+}
+
+.inline-link-btn {
+  margin: 6px 0 0;
+  padding: 0;
+  background: none;
+  border: none;
+  color: hsl(var(--primary));
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-family: inherit;
+  display: inline-block;
+}
+
+.inline-link-btn:hover {
+  opacity: 0.75;
+}
+
+/* ─── Custom Exclusions ────────────────────────────────────── */
+.custom-exclusions-wrap {
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  background: hsl(var(--card));
+  padding: 10px 10px 8px;
+}
+
+.custom-exclusions-input {
+  width: 100%;
+  min-height: 90px;
+  border: 0;
+  outline: 0;
+  resize: vertical;
+  background: transparent;
+  color: hsl(var(--foreground));
+  font-size: 11px;
+  line-height: 1.45;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+.custom-exclusions-input::placeholder {
+  color: hsl(var(--muted-foreground));
+}
+
+.custom-exclusions-hint {
+  margin-top: 8px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  color: hsl(var(--muted-foreground));
+  font-size: 10px;
+  align-items: center;
+}
+
+.hint-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.hint-icon .icon-svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ─── Kicker Tooltip ───────────────────────────────────────── */
+
+.kicker-tooltip-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.kicker-tooltip-icon {
+  width: 15px;
+  height: 15px;
+  color: hsl(var(--muted-foreground));
+  cursor: default;
+  flex-shrink: 0;
+}
+
+.kicker-tooltip-text {
+  display: none;
+  position: absolute;
+  bottom: unset;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: hsl(var(--popover));
+  color: hsl(var(--popover-foreground));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  padding: 7px 10px;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.5;
+  width: 190px;
+  white-space: normal;
+  z-index: 100;
+  box-shadow: 0 4px 12px hsl(0 0 0 / 0.15);
+  pointer-events: none;
+}
+
+.kicker-tooltip-wrap:hover .kicker-tooltip-text {
+  display: block;
+}
+
+/* ─── Drive Sync Card ──────────────────────────────────────── */
+.drive-sync-card {
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+  border-radius: var(--radius);
+  padding: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.drive-sync-status {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: hsl(var(--foreground));
+}
+
+.drive-sync-meta {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.45;
+  color: hsl(var(--muted-foreground));
+}
+
+.drive-sync-actions {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ─── Debug Panel ──────────────────────────────────────────── */
+.drive-debug-panel {
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--secondary));
+  border-radius: var(--radius);
+  padding: 8px;
+}
+
+.drive-debug-panel > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.drive-debug-panel > summary::-webkit-details-marker {
+  display: none;
+}
+
+.drive-debug-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.drive-debug-title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+  font-weight: 700;
+}
+
+.drive-debug-title .debug-chevron {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.18s ease;
+  flex-shrink: 0;
+}
+
+.drive-debug-panel[open] .debug-chevron {
+  transform: rotate(90deg);
+}
+
+.drive-debug-body {
+  margin-top: 10px;
+}
+
+.drive-debug-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.drive-debug-output {
+  margin: 0;
+  padding: 8px;
+  min-height: 110px;
+  max-height: 220px;
+  overflow: auto;
+  border-radius: calc(var(--radius) - 2px);
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+  color: hsl(var(--muted-foreground));
+  font-size: 10px;
+  line-height: 1.45;
+  white-space: pre;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+/* ─── Advanced Settings ────────────────────────────────────── */
+.advanced-settings {
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  background: hsl(var(--secondary) / 0.5);
+  padding: 8px;
+}
+
+.advanced-settings > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.advanced-settings > summary::-webkit-details-marker {
+  display: none;
+}
+
+.advanced-settings-title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+  font-weight: 700;
+}
+
+.advanced-settings-title .advanced-chevron {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.18s ease;
+  flex-shrink: 0;
+}
+
+.advanced-settings[open] .advanced-chevron {
+  transform: rotate(90deg);
+}
+
+.advanced-settings-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.advanced-settings .settings-subsection {
+  gap: 7px;
+}
+
+/* ─── Save Bar ─────────────────────────────────────────────── */
+.settings-save-bar {
+  border-top: 1px solid hsl(var(--border));
+  padding: 12px 14px 10px;
+}
+
+.settings-save-btn {
+  width: 100%;
+  height: 44px;
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.settings-save-btn .icon-svg {
+  width: 16px;
+  height: 16px;
+}
+
+.settings-saved-at {
+  margin: 8px 0 0;
+  text-align: center;
+  color: hsl(var(--muted-foreground));
+  font-size: 10px;
+}

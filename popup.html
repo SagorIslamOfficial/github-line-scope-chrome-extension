@@ -1,0 +1,1249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GithubLineScope</title>
+    <!-- Design System -->
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <!-- Views -->
+    <link rel="stylesheet" href="css/views/calculator.css" />
+    <link rel="stylesheet" href="css/views/history.css" />
+    <link rel="stylesheet" href="css/views/explorer.css" />
+    <link rel="stylesheet" href="css/views/compare.css" />
+    <link rel="stylesheet" href="css/views/export.css" />
+    <link rel="stylesheet" href="css/views/settings.css" />
+    <!-- Overrides & compatibility -->
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <!-- ═══════ Lucide-based SVG Sprite ═══════ -->
+    <svg class="icon-sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-terminal" viewBox="0 0 24 24">
+        <path d="M12 19h8"></path>
+        <path d="m4 17 6-6-6-6"></path>
+      </symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24">
+        <path
+          d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+        ></path>
+        <circle cx="12" cy="12" r="3"></circle>
+      </symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24">
+        <path d="m12 19-7-7 7-7"></path>
+        <path d="M19 12H5"></path>
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"></circle>
+        <path d="M12 16v-4"></path>
+        <path d="M12 8h.01"></path>
+      </symbol>
+      <symbol id="i-code" viewBox="0 0 24 24">
+        <path d="m16 18 6-6-6-6"></path>
+        <path d="m8 6-6 6 6 6"></path>
+      </symbol>
+      <symbol id="i-bulb" viewBox="0 0 24 24">
+        <path
+          d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"
+        ></path>
+        <path d="M9 18h6"></path>
+        <path d="M10 22h4"></path>
+      </symbol>
+      <symbol id="i-save" viewBox="0 0 24 24">
+        <path
+          d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"
+        ></path>
+        <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"></path>
+        <path d="M7 3v4a1 1 0 0 0 1 1h7"></path>
+      </symbol>
+      <symbol id="i-layout" viewBox="0 0 24 24">
+        <rect width="7" height="7" x="3" y="3" rx="1"></rect>
+        <rect width="7" height="7" x="14" y="3" rx="1"></rect>
+        <rect width="7" height="7" x="14" y="14" rx="1"></rect>
+        <rect width="7" height="7" x="3" y="14" rx="1"></rect>
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+        <path d="M21 3v5h-5"></path>
+        <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+        <path d="M8 16H3v5"></path>
+      </symbol>
+      <symbol id="i-history" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+        <path d="M3 3v5h5"></path>
+        <path d="M12 7v5l4 2"></path>
+      </symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24">
+        <path
+          d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+        ></path>
+      </symbol>
+      <symbol id="i-file-code" viewBox="0 0 24 24">
+        <path
+          d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
+        ></path>
+        <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+        <path d="M10 12.5 8 15l2 2.5"></path>
+        <path d="m14 12.5 2 2.5-2 2.5"></path>
+      </symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24">
+        <path
+          d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"
+        ></path>
+      </symbol>
+      <symbol id="i-dots-vertical" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="1"></circle>
+        <circle cx="12" cy="5" r="1"></circle>
+        <circle cx="12" cy="19" r="1"></circle>
+      </symbol>
+      <symbol id="i-compare" viewBox="0 0 24 24">
+        <circle cx="5" cy="6" r="3"></circle>
+        <path d="M12 6h5a2 2 0 0 1 2 2v7"></path>
+        <path d="m15 9-3-3 3-3"></path>
+        <circle cx="19" cy="18" r="3"></circle>
+        <path d="M12 18H7a2 2 0 0 1-2-2V9"></path>
+        <path d="m9 15 3 3-3 3"></path>
+      </symbol>
+      <symbol id="i-export" viewBox="0 0 24 24">
+        <path d="M12 3v12"></path>
+        <path d="m17 8-5-5-5 5"></path>
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+      </symbol>
+      <symbol id="i-chart-bars" viewBox="0 0 24 24">
+        <path d="M3 3v16a2 2 0 0 0 2 2h16"></path>
+        <path d="M18 17V9"></path>
+        <path d="M13 17V5"></path>
+        <path d="M8 17v-3"></path>
+      </symbol>
+      <symbol id="i-file-pdf" viewBox="0 0 24 24">
+        <path
+          d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
+        ></path>
+        <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+        <path d="M10 9H8"></path>
+        <path d="M16 13H8"></path>
+        <path d="M16 17H8"></path>
+      </symbol>
+      <symbol id="i-file-csv" viewBox="0 0 24 24">
+        <path
+          d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
+        ></path>
+        <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+        <path d="M8 13h2"></path>
+        <path d="M14 13h2"></path>
+        <path d="M8 17h2"></path>
+        <path d="M14 17h2"></path>
+      </symbol>
+      <symbol id="i-file-json" viewBox="0 0 24 24">
+        <path
+          d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
+        ></path>
+        <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+        <path
+          d="M10 12a1 1 0 0 0-1 1v1a1 1 0 0 1-1 1 1 1 0 0 1 1 1v1a1 1 0 0 0 1 1"
+        ></path>
+        <path
+          d="M14 18a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1"
+        ></path>
+      </symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24">
+        <path d="m9 18 6-6-6-6"></path>
+      </symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6"></path>
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <path d="m21 21-4.34-4.34"></path>
+        <circle cx="11" cy="11" r="8"></circle>
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 15V3"></path>
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <path d="m7 10 5 5 5-5"></path>
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2"></path>
+        <path d="M12 20v2"></path>
+        <path d="m4.93 4.93 1.41 1.41"></path>
+        <path d="m17.66 17.66 1.41 1.41"></path>
+        <path d="M2 12h2"></path>
+        <path d="M20 12h2"></path>
+        <path d="m6.34 17.66-1.41 1.41"></path>
+        <path d="m19.07 4.93-1.41 1.41"></path>
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path
+          d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+        ></path>
+      </symbol>
+    </svg>
+
+    <div class="container">
+      <!-- ═══════ Header ═══════ -->
+      <header class="header" id="mainHeader">
+        <div class="header-left">
+          <div class="logo" aria-hidden="true">
+            <svg class="icon-svg logo-icon" viewBox="0 0 24 24">
+              <use href="#i-terminal"></use>
+            </svg>
+          </div>
+          <h1>GithubLineScope</h1>
+        </div>
+        <div class="header-right">
+          <button
+            class="settings-btn"
+            id="themeToggle"
+            title="Toggle theme"
+            aria-label="Toggle theme"
+          >
+            <svg
+              class="icon-svg theme-icon-dark"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <use href="#i-moon"></use>
+            </svg>
+            <svg
+              class="icon-svg theme-icon-light"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <use href="#i-sun"></use>
+            </svg>
+          </button>
+          <button
+            class="settings-btn"
+            id="settingsToggle"
+            title="Settings"
+            aria-label="Settings"
+          >
+            <svg
+              class="icon-svg"
+              viewBox="0 0 24 24"
+              role="img"
+              aria-hidden="true"
+            >
+              <use href="#i-settings"></use>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- ═══════ Settings Panel (overlay) ═══════ -->
+      <section class="settings-panel hidden" id="settingsPanel">
+        <div class="settings-content">
+          <div class="settings-topbar">
+            <button
+              type="button"
+              id="settingsBack"
+              class="settings-nav-btn"
+              aria-label="Back"
+              title="Back"
+            >
+              <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#i-arrow-left"></use>
+              </svg>
+            </button>
+            <h2>Settings &amp; Filters</h2>
+            <span></span>
+          </div>
+
+          <div class="settings-body">
+            <section class="settings-section">
+              <p class="settings-kicker">
+                Analysis Scope
+                <span class="kicker-tooltip-wrap">
+                  <svg
+                    class="icon-svg kicker-tooltip-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <use href="#i-bulb"></use>
+                  </svg>
+                  <span class="kicker-tooltip-text"
+                    >Excluding large build folders significantly improves
+                    calculation speed.</span
+                  >
+                </span>
+              </p>
+              <p class="settings-description">
+                Configure how the extension processes your repository files.
+              </p>
+            </section>
+
+            <div class="scope-card">
+              <div class="scope-row">
+                <div class="scope-copy">
+                  <h4>Exclude dependencies</h4>
+                  <p>
+                    Skips <code>node_modules/</code> and
+                    <code>vendor/</code> folders.
+                  </p>
+                </div>
+                <label class="setting-switch">
+                  <input type="checkbox" id="toggleExcludeNodeModules" />
+                  <span class="setting-slider"></span>
+                </label>
+              </div>
+
+              <div class="scope-row">
+                <div class="scope-copy">
+                  <h4>Exclude generated files</h4>
+                  <p>
+                    Skips <code>dist/</code>, <code>build/</code>,
+                    <code>test/</code>, <code>spec/</code>,
+                    <code>.min.js</code> and <code>.min.css</code>.
+                  </p>
+                </div>
+                <label class="setting-switch">
+                  <input type="checkbox" id="toggleExcludeGeneratedFiles" />
+                  <span class="setting-slider"></span>
+                </label>
+              </div>
+
+              <div class="scope-row">
+                <div class="scope-copy">
+                  <h4>Count hidden files</h4>
+                  <p>
+                    Includes files like <code>.env</code>,
+                    <code>.gitignore</code>, and hidden folders.
+                  </p>
+                </div>
+                <label class="setting-switch">
+                  <input type="checkbox" id="toggleCountHiddenFiles" />
+                  <span class="setting-slider"></span>
+                </label>
+              </div>
+
+              <div class="scope-row">
+                <div class="scope-copy">
+                  <h4>Sync .gitignore rules</h4>
+                  <p>
+                    Loads patterns from the repo's root
+                    <code>.gitignore</code> into Custom Exclusions.
+                  </p>
+                </div>
+                <label class="setting-switch">
+                  <input type="checkbox" id="toggleSyncGitignore" />
+                  <span class="setting-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <section class="settings-section">
+              <p class="settings-kicker">Custom Exclusions</p>
+              <p class="settings-description">
+                Add specific file extensions or patterns to ignore.
+              </p>
+              <div class="custom-exclusions-wrap">
+                <textarea
+                  id="customExclusionsInput"
+                  class="custom-exclusions-input"
+                  placeholder=".log, .tmp, .map, .cache, build/*"
+                ></textarea>
+                <div class="custom-exclusions-hint">
+                  <span class="hint-icon" aria-hidden="true">
+                    <svg class="icon-svg" viewBox="0 0 24 24">
+                      <use href="#i-code"></use>
+                    </svg>
+                  </span>
+                  <span>Comma separated</span>
+                </div>
+              </div>
+            </section>
+
+            <details class="settings-section advanced-settings">
+              <summary>
+                <span class="advanced-settings-title">
+                  <svg
+                    class="icon-svg advanced-chevron"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <use href="#i-chevron-right"></use>
+                  </svg>
+                  Google Drive Sync
+                </span>
+              </summary>
+              <div class="advanced-settings-body">
+                <p class="settings-description">
+                  Optional cloud sync. If not linked, the extension uses
+                  local-only storage.
+                </p>
+                <div class="drive-sync-card">
+                  <label class="settings-label" for="driveOAuthClientId">
+                    Google OAuth Client ID
+                  </label>
+                  <div class="input-group">
+                    <input
+                      type="text"
+                      id="driveOAuthClientId"
+                      class="settings-input"
+                      placeholder="1234567890-xxxxx.apps.googleusercontent.com"
+                      autocomplete="off"
+                    />
+                    <button
+                      id="driveSaveClientIdBtn"
+                      class="quick-btn"
+                      type="button"
+                    >
+                      Save ID
+                    </button>
+                  </div>
+                  <label class="toggle-row">
+                    <span>Sync GitHub token (optional)</span>
+                    <input type="checkbox" id="driveSyncGithubToken" />
+                  </label>
+                  <p class="drive-sync-meta">
+                    Off by default for security. Turn on only if you want the
+                    token synced across linked browsers.
+                  </p>
+                  <p id="driveSyncStatusText" class="drive-sync-status">
+                    Not linked. Local-only storage is active.
+                  </p>
+                  <p id="driveSyncStatusMeta" class="drive-sync-meta">
+                    Link Google Drive to sync analysis data across devices.
+                  </p>
+                  <div class="drive-sync-actions">
+                    <button
+                      id="driveConnectBtn"
+                      class="quick-btn primary"
+                      type="button"
+                    >
+                      Link Drive
+                    </button>
+                    <button
+                      id="driveDisconnectBtn"
+                      class="quick-btn danger"
+                      type="button"
+                    >
+                      Disconnect
+                    </button>
+                    <button
+                      id="driveSyncNowBtn"
+                      class="quick-btn"
+                      type="button"
+                    >
+                      Sync now
+                    </button>
+                  </div>
+                  <details class="drive-debug-panel">
+                    <summary>
+                      <span class="drive-debug-title">
+                        <svg
+                          class="icon-svg debug-chevron"
+                          viewBox="0 0 24 24"
+                          aria-hidden="true"
+                        >
+                          <use href="#i-chevron-right"></use>
+                        </svg>
+                        Debug Sync Keys
+                      </span>
+                      <div class="drive-debug-actions">
+                        <button
+                          id="driveDebugRefreshBtn"
+                          class="quick-btn"
+                          type="button"
+                        >
+                          Refresh
+                        </button>
+                        <button
+                          id="driveDebugCopyBtn"
+                          class="quick-btn"
+                          type="button"
+                        >
+                          Copy
+                        </button>
+                      </div>
+                    </summary>
+                    <div class="drive-debug-body">
+                      <pre id="driveDebugOutput" class="drive-debug-output">
+Loading...</pre
+                      >
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </details>
+
+            <details id="advancedSettings" class="advanced-settings">
+              <summary>
+                <span class="advanced-settings-title">
+                  <svg
+                    class="icon-svg advanced-chevron"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <use href="#i-chevron-right"></use>
+                  </svg>
+                  Advanced
+                </span>
+              </summary>
+              <div class="advanced-settings-body">
+                <div class="settings-subsection">
+                  <label class="settings-label" for="repoInput"
+                    >Repository</label
+                  >
+                  <input
+                    type="text"
+                    id="repoInput"
+                    placeholder="owner/repo or GitHub URL"
+                    autocomplete="off"
+                    class="settings-input"
+                  />
+                  <div class="quick-actions">
+                    <button class="quick-btn" id="analyzeCurrentPage">
+                      Current Page
+                    </button>
+                    <button class="quick-btn" id="clearCache">
+                      Clear Cache
+                    </button>
+                    <button class="quick-btn" id="refreshData">
+                      Refresh Data
+                    </button>
+                  </div>
+                </div>
+
+                <div class="settings-subsection">
+                  <label class="settings-label" for="githubToken"
+                    >GitHub Token</label
+                  >
+                  <div class="input-group">
+                    <input
+                      type="password"
+                      id="githubToken"
+                      placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
+                      autocomplete="off"
+                    />
+                    <button id="saveToken" class="quick-btn primary">
+                      Save Token
+                    </button>
+                  </div>
+                  <div id="tokenStatus" class="token-status"></div>
+                </div>
+
+                <input
+                  type="checkbox"
+                  id="applyExcludes"
+                  class="compat-hidden"
+                />
+                <input
+                  type="text"
+                  id="excludeExtensions"
+                  class="compat-hidden"
+                  autocomplete="off"
+                />
+                <textarea id="excludePaths" class="compat-hidden"></textarea>
+
+                <div id="excludeModeStatus" class="mode-pill hidden">
+                  Full scan mode
+                </div>
+                <div id="filterStatus" class="token-status hidden"></div>
+
+                <select id="profileScope" class="compat-hidden">
+                  <option value="global">Global</option>
+                  <option value="repo">Repo</option>
+                </select>
+                <button id="loadProfile" type="button" class="compat-hidden">
+                  Load
+                </button>
+                <button
+                  id="deleteRepoProfile"
+                  type="button"
+                  class="compat-hidden"
+                >
+                  Delete
+                </button>
+                <p id="profileScopeHint" class="hidden"></p>
+
+                <select id="presetSelect" class="compat-hidden">
+                  <option value="">Select preset...</option>
+                  <option value="frontend">Frontend</option>
+                  <option value="backend">Backend</option>
+                  <option value="code_only">Code-only</option>
+                </select>
+                <button id="applyPreset" type="button" class="compat-hidden">
+                  Apply
+                </button>
+                <button
+                  id="importGitignore"
+                  type="button"
+                  class="compat-hidden"
+                >
+                  Import
+                </button>
+
+                <button class="compat-hidden" id="exportJson" type="button">
+                  Export JSON
+                </button>
+                <button class="compat-hidden" id="exportCsv" type="button">
+                  Export CSV
+                </button>
+                <div id="exportStatus" class="export-status hidden"></div>
+              </div>
+            </details>
+          </div>
+
+          <div class="settings-save-bar">
+            <button id="saveFilters" class="btn btn-primary settings-save-btn">
+              <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#i-save"></use>
+              </svg>
+              <span>Save Preferences</span>
+            </button>
+            <p id="settingsSavedAt" class="settings-saved-at">
+              Last saved: never
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════ Error ═══════ -->
+      <div id="errorMsg" class="error-msg hidden"></div>
+
+      <!-- ═══════ Scan Panel (linear progress) ═══════ -->
+      <section class="scan-panel" id="scanPanel">
+        <div class="progress-wrap">
+          <div class="progress-info">
+            <div id="scanPercent" class="scan-percent">0%</div>
+            <div id="scanStatus" class="scan-status">READY</div>
+          </div>
+          <div class="progress-container">
+            <div class="progress-track">
+              <div id="progressBarValue" class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+        <div class="processing-line">
+          <span class="processing-label">Processing</span>
+          <span id="processingFile" class="processing-file">—</span>
+        </div>
+      </section>
+
+      <!-- ═══════ Results ═══════ -->
+      <section id="resultsSection" class="results-section">
+        <div class="repo-info hidden" id="repoInfo" aria-hidden="true">
+          <div class="repo-header">
+            <div>
+              <h2 id="repoName">—</h2>
+              <p id="repoDescription">—</p>
+            </div>
+          </div>
+          <div class="repo-meta">
+            <span id="repoStars">⭐ —</span>
+            <span id="repoForks">🍴 —</span>
+            <span id="repoLang">💻 —</span>
+          </div>
+        </div>
+
+        <div class="summary-cards">
+          <article class="card">
+            <div class="card-label">Total Lines</div>
+            <div class="card-value" id="totalLines">—</div>
+            <div class="card-meta positive" id="totalLinesMeta">—</div>
+          </article>
+          <article class="card">
+            <div class="card-label">Actual Code</div>
+            <div class="card-value" id="codeLines">—</div>
+            <div class="card-meta accent" id="codeLinesMeta">—</div>
+          </article>
+          <article class="card">
+            <div class="card-label">Comments</div>
+            <div class="card-value" id="commentLines">—</div>
+            <div class="card-meta" id="commentLinesMeta">—</div>
+          </article>
+          <article class="card">
+            <div class="card-label">Blank Lines</div>
+            <div class="card-value" id="blankLines">—</div>
+            <div class="card-meta" id="blankLinesMeta">—</div>
+          </article>
+        </div>
+
+        <div class="section-head">
+          <h3 class="section-title">Language Breakdown</h3>
+          <span id="languageCount" class="section-count">0 Languages</span>
+        </div>
+        <div id="languageBreakdown" class="language-breakdown"></div>
+
+        <div class="analysis-footer">
+          <div id="analysisTime" class="analysis-time"></div>
+          <div id="cacheNotice" class="cache-notice hidden">
+            Loaded from cache ·
+            <button class="link-btn" id="refreshDataInline">Refresh</button>
+          </div>
+        </div>
+
+        <div class="hidden" aria-hidden="true">
+          <div class="section-title">
+            Top Files by Lines
+            <span class="section-hint">(current analysis)</span>
+          </div>
+          <div id="fileMetrics" class="file-metrics"></div>
+        </div>
+      </section>
+
+      <!-- ═══════ Empty State ═══════ -->
+      <section id="emptyState" class="empty-state hidden">
+        <div class="empty-icon" aria-hidden="true">
+          <svg class="icon-svg" viewBox="0 0 24 24">
+            <use href="#i-layout"></use>
+          </svg>
+        </div>
+        <p>Set a repository in settings, then run a scan.</p>
+        <p class="empty-hint">Example: <code>facebook/react</code></p>
+      </section>
+
+      <!-- ═══════ History View ═══════ -->
+      <section id="historyView" class="history-view hidden">
+        <div class="history-header">
+          <button id="historyBackBtn" class="history-header-btn" type="button">
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#i-arrow-left"></use>
+            </svg>
+          </button>
+          <h2>History</h2>
+          <button
+            id="historyRefreshBtn"
+            class="history-header-btn"
+            type="button"
+          >
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#i-refresh"></use>
+            </svg>
+          </button>
+        </div>
+
+        <div class="history-body">
+          <section class="history-context-card">
+            <p class="history-kicker">Repository Context</p>
+            <h3 id="historyRepoName">—</h3>
+            <p class="history-branch">
+              Active Branch: <span id="historyBranch">—</span>
+            </p>
+          </section>
+
+          <section class="history-stats-grid">
+            <article class="history-stat-card">
+              <p class="history-stat-label">Total Growth</p>
+              <p id="historyTotalGrowth" class="history-stat-value">—</p>
+              <p id="historyTotalGrowthMeta" class="history-stat-meta">—</p>
+            </article>
+            <article class="history-stat-card">
+              <p class="history-stat-label">Last Scan</p>
+              <p id="historyLastScanDate" class="history-stat-value">—</p>
+              <p id="historyLastScanMeta" class="history-stat-meta">—</p>
+            </article>
+            <article class="history-stat-card">
+              <p class="history-stat-label">Avg. Change</p>
+              <p id="historyAvgChange" class="history-stat-value">—</p>
+              <p id="historyAvgChangeMeta" class="history-stat-meta">—</p>
+            </article>
+          </section>
+
+          <section class="history-trend-card">
+            <div class="history-trend-head">
+              <h4>Line Growth Trend</h4>
+              <div class="history-range-switch" id="historyRangeButtons">
+                <button class="history-range-btn active" data-range="1M">
+                  1M
+                </button>
+                <button class="history-range-btn" data-range="3M">3M</button>
+                <button class="history-range-btn" data-range="1Y">1Y</button>
+                <button class="history-range-btn" data-range="ALL">ALL</button>
+              </div>
+            </div>
+            <div class="history-chart-area">
+              <div id="historyTrendBars" class="history-trend-bars"></div>
+            </div>
+            <div class="history-trend-labels">
+              <span id="historyTrendLabelLeft">—</span>
+              <span id="historyTrendLabelCenter">—</span>
+              <span id="historyTrendLabelRight">—</span>
+            </div>
+          </section>
+
+          <section class="history-sessions">
+            <div class="history-sessions-head">
+              <h4>Scanned Sessions</h4>
+              <button
+                id="historyExportCsv"
+                class="history-link-btn"
+                type="button"
+              >
+                Export CSV
+              </button>
+            </div>
+            <div id="historySessionsList" class="history-sessions-list"></div>
+            <button
+              id="historyLoadMoreBtn"
+              class="history-load-btn"
+              type="button"
+            >
+              Load More History
+            </button>
+          </section>
+        </div>
+      </section>
+
+      <!-- ═══════ Explorer View ═══════ -->
+      <section id="explorerView" class="explorer-view hidden">
+        <div class="explorer-header">
+          <button
+            id="explorerBackBtn"
+            class="explorer-header-btn"
+            type="button"
+          >
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#i-arrow-left"></use>
+            </svg>
+            <span>Repo</span>
+          </button>
+          <h2>File Analysis</h2>
+          <button
+            id="explorerFilterBtn"
+            class="explorer-header-btn icon"
+            type="button"
+          >
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#i-filter"></use>
+            </svg>
+          </button>
+        </div>
+
+        <div class="explorer-body">
+          <div class="explorer-search-wrap">
+            <input
+              id="explorerSearchInput"
+              class="explorer-search-input"
+              type="text"
+              placeholder="Search files and folders"
+            />
+          </div>
+
+          <div class="explorer-summary-grid">
+            <article class="explorer-summary-card">
+              <p class="explorer-summary-label">Total Files</p>
+              <p id="explorerTotalFiles" class="explorer-summary-value">0</p>
+            </article>
+            <article class="explorer-summary-card">
+              <p class="explorer-summary-label">Total Lines</p>
+              <p id="explorerTotalLines" class="explorer-summary-value">0</p>
+            </article>
+          </div>
+
+          <div class="explorer-breadcrumb" id="explorerBreadcrumb">/</div>
+          <div id="explorerList" class="explorer-list"></div>
+          <div id="explorerEmpty" class="empty-mini hidden">
+            No files to display.
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════ Compare View ═══════ -->
+      <section id="compareView" class="compare-view hidden">
+        <div class="compare-header">
+          <button id="compareBackBtn" class="compare-header-btn" type="button">
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#i-arrow-left"></use>
+            </svg>
+          </button>
+          <h2>Repo Compare</h2>
+          <button
+            id="compareRunHeaderBtn"
+            class="compare-header-btn dots"
+            type="button"
+          >
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#i-dots-vertical"></use>
+            </svg>
+          </button>
+        </div>
+
+        <div class="compare-body">
+          <div class="compare-input-row">
+            <input
+              id="compareRepoInput"
+              type="text"
+              placeholder="owner/repo or GitHub URL for Repo B"
+            />
+            <button id="compareRunBtn" class="compare-run-btn" type="button">
+              Compare
+            </button>
+          </div>
+
+          <div id="compareStatus" class="compare-status hidden"></div>
+
+          <section class="compare-repo-grid">
+            <article class="compare-repo-card a">
+              <p class="compare-repo-kicker">Repo A</p>
+              <h3 id="compareRepoAName">—</h3>
+              <p id="compareRepoABranch" class="compare-repo-branch">
+                main branch
+              </p>
+            </article>
+
+            <article class="compare-repo-card b">
+              <p class="compare-repo-kicker">Repo B</p>
+              <h3 id="compareRepoBName">—</h3>
+              <p id="compareRepoBBranch" class="compare-repo-branch">
+                main branch
+              </p>
+            </article>
+          </section>
+
+          <section class="compare-section">
+            <div class="compare-section-head">
+              <h3>Line Statistics</h3>
+              <span id="compareDeltaSummary" class="compare-pill"
+                >Total Count</span
+              >
+            </div>
+            <div id="compareMetricsList" class="compare-metric-list"></div>
+          </section>
+
+          <section class="compare-section">
+            <div class="compare-section-head">
+              <h3>Language Distribution</h3>
+            </div>
+
+            <div class="compare-lang-block">
+              <div class="compare-lang-head">
+                <span class="compare-lang-kicker a">Repo A Breakdown</span>
+                <span id="compareLangALead" class="compare-lang-lead">—</span>
+              </div>
+              <div id="compareLangAStack" class="compare-lang-stack"></div>
+            </div>
+
+            <div class="compare-lang-block">
+              <div class="compare-lang-head">
+                <span class="compare-lang-kicker b">Repo B Breakdown</span>
+                <span id="compareLangBLead" class="compare-lang-lead">—</span>
+              </div>
+              <div id="compareLangBStack" class="compare-lang-stack"></div>
+            </div>
+          </section>
+
+          <article class="compare-insight-card">
+            <h4>Comparison Insight</h4>
+            <p id="compareInsightText">
+              Compare two repositories to generate a quick architecture and
+              quality insight.
+            </p>
+          </article>
+
+          <section class="compare-section branch-compare-section">
+            <div class="compare-section-head">
+              <h3>Branch Comparison</h3>
+              <span id="branchCompareRepoLabel" class="compare-pill"
+                >Current Repo</span
+              >
+            </div>
+
+            <div class="branch-select-grid">
+              <label class="branch-select-wrap" for="branchSourceSelect">
+                <span class="branch-select-label">Source Branch</span>
+                <select id="branchSourceSelect"></select>
+              </label>
+
+              <button id="branchSwapBtn" class="branch-swap-btn" type="button">
+                <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#i-compare"></use>
+                </svg>
+              </button>
+
+              <label class="branch-select-wrap" for="branchTargetSelect">
+                <span class="branch-select-label">Compare With</span>
+                <select id="branchTargetSelect"></select>
+              </label>
+            </div>
+
+            <div class="branch-actions-row">
+              <button
+                id="branchCompareRunBtn"
+                class="compare-run-btn"
+                type="button"
+              >
+                Compare Branches
+              </button>
+            </div>
+
+            <div id="branchCompareStatus" class="compare-status hidden"></div>
+          </section>
+
+          <article class="branch-delta-card">
+            <div class="branch-delta-head">
+              <h4>Net Delta</h4>
+              <span id="branchDeltaPct" class="branch-delta-pill">0%</span>
+            </div>
+
+            <p class="branch-delta-value">
+              <strong id="branchDeltaNet">0</strong>
+              <span>lines of code</span>
+            </p>
+
+            <div class="branch-delta-grid">
+              <div class="branch-delta-metric">
+                <span>Additions</span>
+                <strong id="branchDeltaAdditions">+0</strong>
+              </div>
+
+              <div class="branch-delta-metric">
+                <span>Deletions</span>
+                <strong id="branchDeltaDeletions">-0</strong>
+              </div>
+            </div>
+          </article>
+
+          <section class="compare-section">
+            <div class="compare-section-head">
+              <h3>Branch Language Distribution</h3>
+              <span id="branchLanguageSummary" class="compare-pill"
+                >Source vs Compare</span
+              >
+            </div>
+            <div id="branchLanguageList" class="branch-language-list"></div>
+            <p class="branch-language-note">
+              Darker overlays indicate compare branch share.
+            </p>
+          </section>
+
+          <section class="compare-section">
+            <div class="compare-section-head">
+              <h3>Top Modified Files</h3>
+              <span id="branchFilesSummary" class="compare-pill">0 Files</span>
+            </div>
+            <div id="branchFilesList" class="branch-files-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ═══════ Export View ═══════ -->
+      <section id="exportView" class="export-view hidden">
+        <div class="export-header">
+          <button id="exportBackBtn" class="export-header-btn" type="button">
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#i-arrow-left"></use>
+            </svg>
+          </button>
+          <h2>Export &amp; Share</h2>
+          <button
+            id="exportDoneBtn"
+            class="export-header-btn done"
+            type="button"
+          >
+            Done
+          </button>
+        </div>
+
+        <div class="export-body">
+          <section class="export-ready-card">
+            <div class="export-ready-icon" aria-hidden="true">
+              <svg class="icon-svg" viewBox="0 0 24 24">
+                <use href="#i-chart-bars"></use>
+              </svg>
+            </div>
+            <div class="export-ready-copy">
+              <h3>Project Analysis Ready</h3>
+              <p id="exportReadySubtitle">
+                Run an analysis to prepare exports.
+              </p>
+            </div>
+          </section>
+
+          <section class="export-section">
+            <p class="export-kicker">Download Reports</p>
+            <div class="export-report-list">
+              <article class="export-report-item">
+                <div class="export-report-icon pdf" aria-hidden="true">
+                  <svg class="icon-svg" viewBox="0 0 24 24">
+                    <use href="#i-file-pdf"></use>
+                  </svg>
+                </div>
+                <div class="export-report-copy">
+                  <h4>PDF Document</h4>
+                  <p>Formatted visual report</p>
+                </div>
+                <button
+                  id="exportPdfGetBtn"
+                  class="export-get-btn primary"
+                  type="button"
+                >
+                  Get
+                </button>
+              </article>
+
+              <article class="export-report-item">
+                <div class="export-report-icon csv" aria-hidden="true">
+                  <svg class="icon-svg" viewBox="0 0 24 24">
+                    <use href="#i-file-csv"></use>
+                  </svg>
+                </div>
+                <div class="export-report-copy">
+                  <h4>CSV Spreadsheet</h4>
+                  <p>Raw data for Excel</p>
+                </div>
+                <button
+                  id="exportCsvGetBtn"
+                  class="export-get-btn"
+                  type="button"
+                >
+                  Get
+                </button>
+              </article>
+
+              <article class="export-report-item">
+                <div class="export-report-icon json" aria-hidden="true">
+                  <svg class="icon-svg" viewBox="0 0 24 24">
+                    <use href="#i-file-json"></use>
+                  </svg>
+                </div>
+                <div class="export-report-copy">
+                  <h4>JSON Data</h4>
+                  <p>Developer friendly format</p>
+                </div>
+                <button
+                  id="exportJsonGetBtn"
+                  class="export-get-btn"
+                  type="button"
+                >
+                  Get
+                </button>
+              </article>
+            </div>
+          </section>
+
+          <section class="export-section">
+            <p class="export-kicker">Share Achievement</p>
+            <article class="export-share-card">
+              <div class="export-badge-line">
+                <span>LINES OF CODE</span>
+                <strong id="exportBadgeValue">0</strong>
+              </div>
+              <h4>README Badge</h4>
+              <p>
+                Add this live-updating badge to your GitHub repository
+                documentation.
+              </p>
+              <textarea id="exportBadgeMarkdown" readonly></textarea>
+              <button
+                id="exportCopyMarkdownBtn"
+                class="btn btn-primary"
+                type="button"
+              >
+                Copy Markdown
+              </button>
+            </article>
+          </section>
+
+          <p class="export-footnote">
+            Exports include language distribution, file counts, and depth
+            analysis.
+          </p>
+          <div id="exportViewStatus" class="export-view-status hidden"></div>
+        </div>
+      </section>
+
+      <!-- ═══════ CTA ═══════ -->
+      <div class="cta-wrap" id="ctaWrap">
+        <button id="analyzeBtn" class="btn btn-primary">
+          <span class="btn-text btn-with-icon">
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#i-refresh"></use>
+            </svg>
+            <span>Recalculate Repository</span>
+          </span>
+          <span class="btn-loader hidden">Scanning...</span>
+        </button>
+      </div>
+
+      <!-- ═══════ Bottom Nav (icon-only) ═══════ -->
+      <nav class="bottom-nav" role="tablist">
+        <button
+          class="nav-item active"
+          id="navStats"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-label="Calculator"
+        >
+          <span class="nav-icon" aria-hidden="true">
+            <svg class="icon-svg" viewBox="0 0 24 24">
+              <use href="#i-chart-bars"></use>
+            </svg>
+          </span>
+          <span class="nav-text">Calculator</span>
+        </button>
+        <button
+          class="nav-item"
+          id="navHistory"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-label="History"
+        >
+          <span class="nav-icon" aria-hidden="true">
+            <svg class="icon-svg" viewBox="0 0 24 24">
+              <use href="#i-history"></use>
+            </svg>
+          </span>
+          <span class="nav-text">History</span>
+        </button>
+        <button
+          class="nav-item"
+          id="navTrends"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-label="Explorer"
+        >
+          <span class="nav-icon" aria-hidden="true">
+            <svg class="icon-svg" viewBox="0 0 24 24">
+              <use href="#i-folder"></use>
+            </svg>
+          </span>
+          <span class="nav-text">Explorer</span>
+        </button>
+        <button
+          class="nav-item"
+          id="navCompare"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-label="Compare"
+        >
+          <span class="nav-icon" aria-hidden="true">
+            <svg class="icon-svg" viewBox="0 0 24 24">
+              <use href="#i-compare"></use>
+            </svg>
+          </span>
+          <span class="nav-text">Compare</span>
+        </button>
+        <button
+          class="nav-item"
+          id="navExport"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-label="Export"
+        >
+          <span class="nav-icon" aria-hidden="true">
+            <svg class="icon-svg" viewBox="0 0 24 24">
+              <use href="#i-export"></use>
+            </svg>
+          </span>
+          <span class="nav-text">Export</span>
+        </button>
+      </nav>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

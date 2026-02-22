@@ -1,0 +1,537 @@
+/*
+ * Components — Buttons, Cards, Inputs, Switches, Badges, Progress
+ * Follows shadcn/ui component patterns.
+ */
+
+/* ─── Buttons ──────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: var(--radius);
+  width: 100%;
+  height: 40px;
+  padding: 0 16px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+  transition:
+    opacity 0.15s ease,
+    background 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.btn-primary {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+.btn-primary:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.btn-secondary {
+  background: hsl(var(--secondary));
+  color: hsl(var(--secondary-foreground));
+  border: 1px solid hsl(var(--border));
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: hsl(var(--accent));
+}
+
+.btn-outline {
+  background: transparent;
+  color: hsl(var(--foreground));
+  border: 1px solid hsl(var(--border));
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+}
+
+.btn-ghost {
+  background: transparent;
+  color: hsl(var(--foreground));
+  border: 0;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+}
+
+.btn-destructive {
+  background: hsl(var(--destructive));
+  color: hsl(var(--destructive-foreground));
+}
+
+.btn-destructive:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: var(--radius);
+}
+
+.btn-sm {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+  border-radius: calc(var(--radius) - 2px);
+}
+
+.btn-loader {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.btn-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-with-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-with-icon .icon-svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Quick action buttons (small, inline) */
+.quick-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--secondary));
+  color: hsl(var(--secondary-foreground));
+  border-radius: calc(var(--radius) - 2px);
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  white-space: nowrap;
+}
+
+.quick-btn:hover:not(:disabled) {
+  background: hsl(var(--accent));
+}
+
+.quick-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.quick-btn.primary {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  border-color: hsl(var(--primary));
+}
+
+.quick-btn.primary:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.quick-btn.danger {
+  color: hsl(var(--destructive));
+  border-color: hsl(var(--destructive));
+}
+
+.quick-btn.danger:hover:not(:disabled) {
+  background: hsl(var(--destructive));
+  color: hsl(var(--destructive-foreground));
+}
+
+/* Link-style button */
+.link-btn {
+  border: 0;
+  background: transparent;
+  color: hsl(var(--primary));
+  font-size: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.link-btn:hover {
+  opacity: 0.8;
+}
+
+/* ─── Cards ────────────────────────────────────────────────── */
+.card {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  padding: 12px;
+}
+
+.card-label {
+  font-size: 12px;
+  color: hsl(var(--muted-foreground));
+  font-weight: 500;
+}
+
+.card-value {
+  margin-top: 6px;
+  font-size: 20px;
+  line-height: 1;
+  font-weight: 700;
+  color: hsl(var(--card-foreground));
+}
+
+.card-meta {
+  margin-top: 6px;
+  font-size: 11px;
+  color: hsl(var(--muted-foreground));
+  font-weight: 500;
+}
+
+.card-meta.accent {
+  color: hsl(var(--primary));
+}
+
+.card-meta.positive {
+  color: hsl(var(--success));
+}
+
+/* ─── Inputs ───────────────────────────────────────────────── */
+.input-group {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.stack-mobile {
+  flex-wrap: wrap;
+}
+
+.input-group input,
+.settings-input,
+.settings-select,
+.settings-textarea {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 36px;
+  border: 1px solid hsl(var(--input));
+  border-radius: calc(var(--radius) - 2px);
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.settings-textarea {
+  min-height: 70px;
+  height: auto;
+  resize: vertical;
+  font-family: "SF Mono", "Fira Code", Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.input-group input::placeholder,
+.settings-input::placeholder,
+.settings-textarea::placeholder {
+  color: hsl(var(--muted-foreground));
+}
+
+.input-group input:focus,
+.settings-input:focus,
+.settings-select:focus,
+.settings-textarea:focus {
+  border-color: hsl(var(--ring));
+  box-shadow: 0 0 0 2px hsl(var(--ring) / 0.2);
+}
+
+/* ─── Switch (shadcn toggle switch) ────────────────────────── */
+.setting-switch {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.setting-switch input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.setting-slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  /* Use a fixed mid-grey that contrasts against both dark AND light card bg */
+  background: hsl(0 0% 70%);
+  border: 2px solid transparent;
+  transition: background 0.2s ease;
+}
+
+.setting-slider::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 0;
+  top: 0;
+  border-radius: 999px;
+  background: hsl(0 0% 100%);
+  box-shadow: 0 1px 3px hsl(0 0% 0% / 0.3);
+  transition: transform 0.2s ease;
+}
+
+.setting-switch input:checked + .setting-slider {
+  background: hsl(var(--primary));
+}
+
+.setting-switch input:checked + .setting-slider::before {
+  transform: translateX(18px);
+  background: hsl(var(--primary-foreground));
+}
+
+/* ─── Toggle row (checkbox in card) ────────────────────────── */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: hsl(var(--foreground));
+  background: hsl(var(--secondary));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.toggle-row input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  accent-color: hsl(var(--primary));
+}
+
+/* ─── Badge / Pill ─────────────────────────────────────────── */
+.mode-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid hsl(var(--border));
+  color: hsl(var(--muted-foreground));
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mode-pill.active {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--primary) / 0.1);
+  color: hsl(var(--primary));
+}
+
+/* ─── Linear Progress Bar (replaces ring) ──────────────────── */
+.progress-container {
+  padding: 5px 0;
+}
+
+.progress-info {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.scan-percent {
+  font-size: 24px;
+  line-height: 1;
+  font-weight: 700;
+  color: hsl(var(--foreground));
+}
+
+.scan-status {
+  font-size: 11px;
+  color: hsl(var(--muted-foreground));
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: hsl(var(--secondary));
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: hsl(var(--primary));
+  transition: width 280ms linear;
+  min-width: 0;
+}
+
+.processing-line {
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.3;
+  color: hsl(var(--muted-foreground));
+}
+
+.processing-label {
+  margin-right: 4px;
+}
+
+.processing-file {
+  color: hsl(var(--primary));
+  font-weight: 500;
+  word-break: break-word;
+}
+
+/* ─── Error alert ──────────────────────────────────────────── */
+.error-msg {
+  margin: 8px 12px 0;
+  background: hsl(var(--destructive) / 0.15);
+  border: 1px solid hsl(var(--destructive) / 0.3);
+  color: hsl(var(--destructive-foreground));
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* ─── Empty state ──────────────────────────────────────────── */
+.empty-state {
+  margin: 12px;
+  border: 1px dashed hsl(var(--border));
+  border-radius: var(--radius);
+  background: hsl(var(--card));
+  padding: 16px;
+  text-align: center;
+}
+
+.empty-icon {
+  color: hsl(var(--muted-foreground));
+  display: grid;
+  place-items: center;
+  margin-bottom: 8px;
+}
+
+.empty-icon .icon-svg {
+  width: 24px;
+  height: 24px;
+}
+
+.empty-state p {
+  font-size: 13px;
+  color: hsl(var(--muted-foreground));
+}
+
+.empty-hint {
+  margin-top: 4px;
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
+}
+
+.empty-mini {
+  border: 1px dashed hsl(var(--border));
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ─── Status text ──────────────────────────────────────────── */
+.token-status,
+.export-status {
+  font-size: 12px;
+  color: hsl(var(--muted-foreground));
+  margin-top: 4px;
+}
+
+.export-view-status,
+.compare-status {
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  font-size: 12px;
+  border: 1px solid hsl(var(--border));
+  color: hsl(var(--muted-foreground));
+  background: hsl(var(--secondary));
+}
+
+/* ─── Kicker label (section header) ────────────────────────── */
+.kicker {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: hsl(var(--primary));
+  font-weight: 600;
+}
+
+/* ─── Section head ─────────────────────────────────────────── */
+.section-head {
+  margin-top: 16px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  color: hsl(var(--muted-foreground));
+}
+
+.section-count {
+  color: hsl(var(--primary));
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.section-hint {
+  display: none;
+}
+
+/* ─── File/Repo metrics (hidden by default) ────────────────── */
+.file-metrics,
+.repo-info {
+  display: none;
+}

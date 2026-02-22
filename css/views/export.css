@@ -1,0 +1,292 @@
+/*
+ * Export View
+ */
+
+.export-view {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+.export-body {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ─── Ready Card ───────────────────────────────────────────── */
+.export-ready-card {
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  background: hsl(var(--card));
+  padding: 12px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.export-ready-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: calc(var(--radius) - 2px);
+  display: grid;
+  place-items: center;
+  color: hsl(var(--primary-foreground));
+  background: hsl(var(--primary));
+}
+
+.export-ready-icon .icon-svg {
+  width: 20px;
+  height: 20px;
+}
+
+.export-ready-copy h3 {
+  margin: 0;
+  font-size: 15px;
+  color: hsl(var(--foreground));
+}
+
+.export-ready-copy p {
+  margin: 4px 0 0;
+  color: hsl(var(--muted-foreground));
+  font-size: 11px;
+}
+
+/* ─── Section ──────────────────────────────────────────────── */
+.export-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.export-kicker {
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+  font-weight: 700;
+}
+
+/* ─── Report List ──────────────────────────────────────────── */
+.export-report-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.export-report-item {
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  background: hsl(var(--card));
+  padding: 10px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.export-report-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: calc(var(--radius) - 2px);
+  display: grid;
+  place-items: center;
+}
+
+.export-report-icon .icon-svg {
+  width: 19px;
+  height: 19px;
+}
+
+.export-report-icon.pdf {
+  color: hsl(var(--destructive-foreground));
+  background: hsl(var(--destructive) / 0.2);
+}
+
+.export-report-icon.csv {
+  color: hsl(var(--success));
+  background: hsl(var(--success) / 0.15);
+}
+
+.export-report-icon.json {
+  color: hsl(var(--warning));
+  background: hsl(var(--warning) / 0.15);
+}
+
+.export-report-copy h4 {
+  margin: 0;
+  font-size: 13px;
+  color: hsl(var(--foreground));
+}
+
+.export-report-copy p {
+  margin: 4px 0 0;
+  font-size: 11px;
+  color: hsl(var(--muted-foreground));
+}
+
+.export-get-btn {
+  width: 56px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--radius);
+  background: hsl(var(--secondary));
+  color: hsl(var(--foreground));
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.export-get-btn:hover {
+  background: hsl(var(--accent));
+}
+
+.export-get-btn.primary {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+.export-get-btn.primary:hover {
+  opacity: 0.9;
+}
+
+.export-get-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ─── Share / Badge Card ───────────────────────────────────── */
+.export-share-card {
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  background: hsl(var(--card));
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.export-badge-line {
+  display: inline-flex;
+  align-items: center;
+  border-radius: calc(var(--radius) - 4px);
+  overflow: hidden;
+  border: 1px solid hsl(var(--border));
+  width: fit-content;
+}
+
+.export-badge-line span {
+  font-size: 10px;
+  padding: 6px 8px;
+  background: hsl(var(--secondary));
+  color: hsl(var(--foreground));
+  font-weight: 700;
+}
+
+.export-badge-line strong {
+  font-size: 11px;
+  padding: 6px 8px;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+.export-share-card h4 {
+  margin: 2px 0 0;
+  font-size: 15px;
+  color: hsl(var(--foreground));
+}
+
+.export-share-card p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: hsl(var(--muted-foreground));
+}
+
+.export-share-card textarea {
+  width: 100%;
+  min-height: 54px;
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  background: hsl(var(--secondary));
+  color: hsl(var(--primary));
+  font-size: 11px;
+  line-height: 1.35;
+  padding: 9px;
+  resize: vertical;
+  outline: 0;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+.export-share-card textarea:focus {
+  border-color: hsl(var(--ring));
+}
+
+.export-share-card .btn {
+  height: 42px;
+  border-radius: var(--radius);
+  font-size: 14px;
+}
+
+.export-share-card .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ─── Misc ─────────────────────────────────────────────────── */
+.export-footnote {
+  margin: 0;
+  color: hsl(var(--muted-foreground));
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.export-view-status {
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  font-size: 11px;
+  border: 1px solid hsl(var(--border));
+  color: hsl(var(--muted-foreground));
+  background: hsl(var(--secondary));
+}
+
+/* ─── Header buttons ───────────────────────────────────────── */
+.export-header-btn {
+  border: 0;
+  background: transparent;
+  color: hsl(var(--primary));
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+}
+
+.export-header-btn .icon-svg {
+  width: 20px;
+  height: 20px;
+}
+
+.export-header-btn.done {
+  width: auto;
+  height: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  letter-spacing: 0.02em;
+}

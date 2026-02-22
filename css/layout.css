@@ -1,0 +1,289 @@
+/*
+ * Layout — Container, Header, Bottom Navigation, CTA
+ * Follows shadcn/ui structure with icon-only bottom nav.
+ */
+
+/* ─── Container ────────────────────────────────────────────── */
+.container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: hsl(var(--background));
+  border: 1px solid hsl(var(--border));
+}
+
+/* ─── Header ───────────────────────────────────────────────── */
+.header {
+  height: 52px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.logo {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  color: hsl(var(--primary));
+}
+
+.logo .icon-svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2.4;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  white-space: nowrap;
+}
+
+.settings-btn {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+  cursor: pointer;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.settings-btn .icon-svg {
+  width: 18px;
+  height: 18px;
+}
+
+.settings-btn:hover {
+  color: hsl(var(--foreground));
+  background: hsl(var(--accent));
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Theme icon visibility — toggled by [data-theme] on <html> */
+.theme-icon-light {
+  display: none;
+}
+[data-theme="light"] .theme-icon-dark {
+  display: none;
+}
+[data-theme="light"] .theme-icon-light {
+  display: block;
+}
+
+/* ─── Scan Panel ───────────────────────────────────────────── */
+.scan-panel {
+  padding: 16px 12px;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+/* ─── CTA Wrap ─────────────────────────────────────────────── */
+.cta-wrap {
+  padding: 8px 12px 12px;
+  position: sticky;
+  bottom: 47px; /* sits just above .bottom-nav (47px tall) */
+  z-index: 19;
+  background: hsl(var(--background));
+  border-top: 1px solid hsl(var(--border));
+}
+
+/* ─── Bottom Navigation (icon-only) ────────────────────────── */
+.bottom-nav {
+  border-top: 1px solid hsl(var(--border));
+  margin: 0;
+  padding: 6px 12px 8px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  z-index: 20;
+  background: hsl(var(--card));
+}
+
+.nav-item {
+  border: 0;
+  background: transparent;
+  padding: 6px 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  color: hsl(var(--muted-foreground));
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
+  position: relative;
+}
+
+.nav-item:hover {
+  color: hsl(var(--foreground));
+  background: hsl(var(--accent));
+}
+
+.nav-item.active {
+  color: hsl(var(--primary));
+}
+
+.nav-item.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 2px;
+  border-radius: 999px;
+  background: hsl(var(--primary));
+}
+
+.nav-icon {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+}
+
+.nav-icon .icon-svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Hide text labels for icon-only nav */
+.nav-text {
+  display: none;
+}
+
+/* ─── View Header Pattern (shared across sub-views) ────────── */
+.history-header,
+.explorer-header,
+.compare-header,
+.export-header {
+  height: 48px;
+  border-bottom: 1px solid hsl(var(--border));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  background: hsl(var(--card));
+  position: sticky;
+  top: 0px;
+  z-index: 29;
+}
+
+.history-header h2,
+.explorer-header h2,
+.compare-header h2,
+.export-header h2 {
+  margin: 0;
+  font-size: 15px;
+  color: hsl(var(--foreground));
+  font-weight: 600;
+}
+
+.history-header-btn,
+.explorer-header-btn,
+.compare-header-btn,
+.export-header-btn {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+  cursor: pointer;
+  border-radius: var(--radius);
+  display: grid;
+  place-items: center;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.history-header-btn .icon-svg,
+.explorer-header-btn .icon-svg,
+.compare-header-btn .icon-svg,
+.export-header-btn .icon-svg {
+  width: 18px;
+  height: 18px;
+}
+
+.history-header-btn:hover,
+.explorer-header-btn:hover,
+.compare-header-btn:hover,
+.export-header-btn:hover {
+  background: hsl(var(--accent));
+  color: hsl(var(--foreground));
+}
+
+.explorer-header-btn span {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.explorer-header-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: auto;
+  padding: 0 4px;
+}
+
+.explorer-header-btn.icon {
+  width: 32px;
+  padding: 0;
+  justify-content: center;
+}
+
+.explorer-header-btn.active {
+  color: hsl(var(--primary));
+}
+
+.compare-header-btn.dots .icon-svg {
+  width: 16px;
+  height: 16px;
+}
+
+.export-header-btn.done {
+  width: auto;
+  height: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: hsl(var(--primary));
+  font-family: inherit;
+}

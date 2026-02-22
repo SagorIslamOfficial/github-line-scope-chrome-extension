@@ -1,0 +1,92 @@
+{
+  "manifest_version": 3,
+  "name": "GithubLineScope",
+  "version": "1.0.0",
+  "description": "Analyze and track code metrics across GitHub repositories",
+  "author": "Muhammad Alamin Islam (Sagor)",
+  "homepage_url": "https://github.com/SagorIslamOfficial/line-scope-chrome-extension",
+  "developer": {
+    "name": "Muhammad Alamin Islam (Sagor)",
+    "url": "https://github.com/SagorIslamOfficial"
+  },
+  "_author": {
+    "name": "Muhammad Alamin Islam(Sagor)",
+    "email": "alaminislam1274@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/sagorislamofficial/",
+    "website": "https://sagorislam.dev/",
+    "github": "https://github.com/SagorIslamOfficial"
+  },
+  "permissions": ["storage", "activeTab", "tabs", "notifications", "identity"],
+  "host_permissions": [
+    "https://api.github.com/*",
+    "https://github.com/*",
+    "https://raw.githubusercontent.com/*",
+    "https://accounts.google.com/*",
+    "https://www.googleapis.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "popup.html",
+        "popup.css",
+        "background.js",
+        "content.js",
+        "css/base.css",
+        "css/components.css",
+        "css/layout.css",
+        "css/tokens.css",
+        "css/views/calculator.css",
+        "css/views/compare.css",
+        "css/views/explorer.css",
+        "css/views/export.css",
+        "css/views/history.css",
+        "css/views/settings.css",
+        "js/api.js",
+        "js/app.js",
+        "js/constants.js",
+        "js/export-utils.js",
+        "js/storage.js",
+        "js/utils.js",
+        "js/bg/analysis.js",
+        "js/bg/drive.js",
+        "js/bg/filter-utils.js",
+        "js/bg/github-api.js",
+        "js/bg/notify.js",
+        "js/bg/storage.js",
+        "js/views/compare.js",
+        "js/views/drive-sync.js",
+        "js/views/explorer.js",
+        "js/views/export.js",
+        "js/views/history.js",
+        "js/views/settings.js",
+        "icons/icon16.png",
+        "icons/icon48.png",
+        "icons/icon128.png"
+      ],
+      "matches": ["https://github.com/*"]
+    }
+  ]
+}

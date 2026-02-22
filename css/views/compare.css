@@ -1,0 +1,678 @@
+/*
+ * Compare View  –  Repo compare + Branch compare
+ */
+
+.compare-view {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+.compare-body {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ─── Input Row ────────────────────────────────────────────── */
+.compare-input-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+.compare-input-row input {
+  width: 100%;
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  padding: 9px 10px;
+  font-size: 11px;
+  font-family: inherit;
+  outline: 0;
+  transition: border-color 0.15s ease;
+}
+
+.compare-input-row input:focus {
+  border-color: hsl(var(--ring));
+}
+
+.compare-input-row input::placeholder {
+  color: hsl(var(--muted-foreground));
+}
+
+.compare-run-btn {
+  min-width: 76px;
+  border: 0;
+  border-radius: var(--radius);
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  padding: 0 12px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.compare-run-btn:hover {
+  opacity: 0.9;
+}
+
+.compare-run-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ─── Status ───────────────────────────────────────────────── */
+.compare-status {
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  font-size: 11px;
+  border: 1px solid hsl(var(--border));
+  color: hsl(var(--muted-foreground));
+  background: hsl(var(--secondary));
+}
+
+/* ─── Repo Cards ───────────────────────────────────────────── */
+.compare-repo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.compare-repo-card {
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  background: hsl(var(--card));
+  padding: 12px 10px;
+}
+
+.compare-repo-card.a {
+  box-shadow: inset 0 0 0 1px hsl(var(--chart-1) / 0.15);
+}
+
+.compare-repo-card.b {
+  box-shadow: inset 0 0 0 1px hsl(var(--success) / 0.15);
+}
+
+.compare-repo-kicker {
+  margin: 0;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.compare-repo-card.a .compare-repo-kicker {
+  color: hsl(var(--chart-1));
+}
+
+.compare-repo-card.b .compare-repo-kicker {
+  color: hsl(var(--success));
+}
+
+.compare-repo-card h3 {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: hsl(var(--foreground));
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.compare-repo-branch {
+  margin: 6px 0 0;
+  font-size: 10px;
+  color: hsl(var(--muted-foreground));
+}
+
+/* ─── Section ──────────────────────────────────────────────── */
+.compare-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.compare-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.compare-section-head h3 {
+  margin: 0;
+  font-size: 14px;
+  color: hsl(var(--foreground));
+}
+
+.compare-pill {
+  border-radius: calc(var(--radius) - 2px);
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--secondary));
+  color: hsl(var(--muted-foreground));
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 5px 8px;
+}
+
+/* ─── Metric Cards ─────────────────────────────────────────── */
+.compare-metric-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.compare-metric-card {
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  background: hsl(var(--card));
+  padding: 10px;
+}
+
+.compare-metric-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.compare-metric-title {
+  color: hsl(var(--muted-foreground));
+  font-size: 11px;
+}
+
+.compare-metric-note {
+  font-size: 10px;
+  font-weight: 700;
+  color: hsl(var(--muted-foreground));
+}
+
+.compare-metric-note.a-win {
+  color: hsl(var(--chart-1));
+}
+
+.compare-metric-note.b-win {
+  color: hsl(var(--success));
+}
+
+.compare-metric-values {
+  margin-top: 7px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.compare-metric-values strong {
+  font-size: 18px;
+  color: hsl(var(--foreground));
+  line-height: 1;
+}
+
+.compare-metric-bars {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.compare-metric-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: hsl(var(--secondary));
+  overflow: hidden;
+}
+
+.compare-metric-fill {
+  height: 100%;
+  min-width: 2px;
+  border-radius: inherit;
+}
+
+.compare-metric-fill.a {
+  background: hsl(var(--chart-1));
+}
+
+.compare-metric-fill.b {
+  background: hsl(var(--success));
+}
+
+/* ─── Language Comparison ──────────────────────────────────── */
+.compare-lang-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.compare-lang-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.compare-lang-kicker {
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.compare-lang-kicker.a {
+  color: hsl(var(--chart-1));
+}
+
+.compare-lang-kicker.b {
+  color: hsl(var(--success));
+}
+
+.compare-lang-lead {
+  font-size: 11px;
+  color: hsl(var(--muted-foreground));
+}
+
+.compare-lang-stack {
+  display: flex;
+  align-items: stretch;
+  height: 30px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--secondary));
+}
+
+.compare-lang-segment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: hsl(var(--foreground));
+  font-size: 10px;
+  font-weight: 700;
+  padding: 0 4px;
+  white-space: nowrap;
+}
+
+.compare-lang-segment.empty {
+  width: 100%;
+  color: hsl(var(--muted-foreground));
+  background: hsl(var(--secondary));
+}
+
+/* ─── Insight Card ─────────────────────────────────────────── */
+.compare-insight-card {
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  background: hsl(var(--card));
+  padding: 12px;
+}
+
+.compare-insight-card h4 {
+  margin: 0;
+  font-size: 15px;
+  color: hsl(var(--primary));
+}
+
+.compare-insight-card p {
+  margin: 8px 0 0;
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ─── Header buttons ───────────────────────────────────────── */
+.compare-header-btn {
+  border: 0;
+  background: transparent;
+  color: hsl(var(--primary));
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+}
+
+.compare-header-btn .icon-svg {
+  width: 20px;
+  height: 20px;
+}
+
+.compare-header-btn.dots {
+  width: 22px;
+  height: 22px;
+}
+
+.compare-header-btn.dots .icon-svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Branch Compare
+   ═══════════════════════════════════════════════════════════ */
+.branch-compare-section {
+  margin-top: 2px;
+}
+
+.branch-select-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: end;
+}
+
+.branch-select-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.branch-select-label {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: hsl(var(--muted-foreground));
+}
+
+.branch-select-wrap select {
+  width: 100%;
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  padding: 9px 10px;
+  font-size: 12px;
+  font-family: inherit;
+  outline: 0;
+  min-height: 38px;
+  transition: border-color 0.15s ease;
+}
+
+.branch-select-wrap select:focus {
+  border-color: hsl(var(--ring));
+}
+
+.branch-select-wrap select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.branch-swap-btn {
+  width: 38px;
+  height: 38px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 50%;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  padding: 0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.15s ease;
+}
+
+.branch-swap-btn .icon-svg {
+  width: 16px;
+  height: 16px;
+}
+
+.branch-swap-btn:hover {
+  opacity: 0.9;
+}
+
+.branch-swap-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.branch-actions-row {
+  display: flex;
+}
+
+.branch-actions-row .compare-run-btn {
+  width: 100%;
+  min-height: 38px;
+}
+
+/* ─── Delta Card ───────────────────────────────────────────── */
+.branch-delta-card {
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  background: hsl(var(--card));
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.branch-delta-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.branch-delta-head h4 {
+  margin: 0;
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.branch-delta-pill {
+  border-radius: calc(var(--radius) - 2px);
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--secondary));
+  color: hsl(var(--muted-foreground));
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 8px;
+}
+
+.branch-delta-pill.positive {
+  color: hsl(var(--success));
+  border-color: hsl(var(--success) / 0.35);
+  background: hsl(var(--success) / 0.12);
+}
+
+.branch-delta-pill.negative {
+  color: hsl(var(--destructive));
+  border-color: hsl(var(--destructive) / 0.35);
+  background: hsl(var(--destructive) / 0.12);
+}
+
+.branch-delta-value {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.branch-delta-value strong {
+  font-size: 44px;
+  line-height: 1;
+  color: hsl(var(--foreground));
+}
+
+.branch-delta-value span {
+  font-size: 16px;
+  color: hsl(var(--muted-foreground));
+}
+
+.branch-delta-value strong.positive {
+  color: hsl(var(--success));
+}
+
+.branch-delta-value strong.negative {
+  color: hsl(var(--destructive));
+}
+
+/* ─── Delta Metric Grid ───────────────────────────────────── */
+.branch-delta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.branch-delta-metric {
+  border: 1px solid hsl(var(--border));
+  border-radius: calc(var(--radius) - 2px);
+  background: hsl(var(--secondary));
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.branch-delta-metric span {
+  font-size: 10px;
+  color: hsl(var(--muted-foreground));
+}
+
+.branch-delta-metric strong {
+  font-size: 22px;
+  color: hsl(var(--foreground));
+  line-height: 1.1;
+}
+
+.branch-delta-metric strong.positive {
+  color: hsl(var(--success));
+}
+
+.branch-delta-metric strong.negative {
+  color: hsl(var(--destructive));
+}
+
+/* ─── Branch Language List ─────────────────────────────────── */
+.branch-language-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.branch-language-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.branch-language-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.branch-language-name {
+  font-size: 13px;
+  color: hsl(var(--foreground));
+  font-weight: 600;
+}
+
+.branch-language-ratio {
+  font-size: 12px;
+  color: hsl(var(--muted-foreground));
+}
+
+.branch-language-track {
+  height: 11px;
+  border-radius: 999px;
+  background: hsl(var(--secondary));
+  position: relative;
+  overflow: hidden;
+}
+
+.branch-language-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: inherit;
+  min-width: 2px;
+}
+
+.branch-language-fill.source {
+  background: hsl(var(--chart-1));
+}
+
+.branch-language-fill.target {
+  background: hsl(var(--chart-2));
+  opacity: 0.7;
+}
+
+.branch-language-note {
+  margin: 0;
+  color: hsl(var(--muted-foreground));
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ─── Branch File Items ────────────────────────────────────── */
+.branch-files-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.branch-file-item {
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  background: hsl(var(--card));
+  padding: 9px 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.branch-file-main {
+  min-width: 0;
+}
+
+.branch-file-path {
+  margin: 0;
+  font-size: 12px;
+  color: hsl(var(--foreground));
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.branch-file-meta {
+  margin: 3px 0 0;
+  font-size: 11px;
+  color: hsl(var(--muted-foreground));
+  text-transform: capitalize;
+}
+
+.branch-file-delta {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.branch-file-delta .plus {
+  color: hsl(var(--success));
+}
+
+.branch-file-delta .minus {
+  color: hsl(var(--destructive));
+}

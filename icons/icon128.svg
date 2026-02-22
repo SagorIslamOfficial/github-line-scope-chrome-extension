@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="iconBg128" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0C0A09" />
+      <stop offset="100%" stop-color="#171412" />
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="127" height="127" rx="28" fill="#1C1917" />
+  <rect x="1" y="1" width="126" height="126" rx="27" fill="url(#iconBg128)" />
+  <g
+    transform="translate(23 23) scale(3.416667)"
+    fill="none"
+    stroke="#EAB308"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="0.585"
+  >
+    <path d="m4 17 6-6-6-6" />
+    <path d="M12 19h8" />
+  </g>
+</svg>
